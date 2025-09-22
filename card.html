@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Card</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe6f0, #fff5f8, #ffeef7);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating shapes container - behind card */
+#shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Card container */
+.card {
+  width: 90vw;
+  max-width: 400px;
+  aspect-ratio: 380 / 520;
+  perspective: 1500px;
+  position: relative;
+  z-index: 10;
+  transform: translateY(100vh);
+  animation: cardEntrance 1s forwards;
+}
+
+/* Card entrance */
+@keyframes cardEntrance {
+  0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Inner flip */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+  cursor: pointer;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Front */
+.card-front {
+  background: linear-gradient(145deg, #fff0f5, #ffe4ec);
+  border: 5px solid #ffc0cb;
+}
+
+.card-front h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(20px, 6vw, 40px);
+  color: #d63384;
+  margin: 1vh 0 1vh;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.card-front p {
+  font-size: clamp(12px, 3.5vw, 16px);
+  color: #555;
+  margin-bottom: 2vh;
+}
+
+.cartoon {
+  font-size: clamp(40px, 15vw, 80px);
+  margin-bottom: 2vh;
+}
+
+.open-msg {
+  font-size: clamp(12px, 3vw, 16px);
+  color: #d63384;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Back */
+.card-back {
+  background: linear-gradient(145deg, #fff, #ffe6f0);
+  border: 5px solid #ffc0cb;
+  transform: rotateY(180deg);
+  overflow-y: hidden;
+}
+
+.card-back h2 {
+  font-family: 'Pacifico', cursive;
+  color: #d63384;
+  font-size: clamp(18px, 5vw, 28px);
+  margin-bottom: 1vh;
+}
+
+.card-back p {
+  color: #444;
+  line-height: 1.4;
+  font-size: clamp(12px, 3vw, 16px);
+  margin: 1vh 0;
+}
+
+/* Floating shapes */
+.floating {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.8;
+  animation: floatUp linear forwards;
+}
+
+/* Shapes styling */
+.heart { width:20px; height:20px; transform: rotate(45deg); border-radius:5px; }
+.heart:before, .heart:after { content:""; position:absolute; width:20px; height:20px; border-radius:50%; }
+.heart:before { top:-10px; left:0; }
+.heart:after { left:-10px; top:0; }
+
+.balloon { border-radius:50% 50% 50% 50%; }
+.balloon::after { content:""; width:2px; height:30px; background:#888; position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); }
+
+.candle { width:6px; height:20px; background:#ff99c8; border-radius:2px; position:relative; }
+.candle::after { content:""; width:6px; height:6px; background:orange; border-radius:50%; position:absolute; top:-6px; left:0; }
+
+.circle { border-radius:50%; background:linear-gradient(135deg, #ffc0cb, #ffe6f0); }
+.star { width:20px; height:20px; background:yellow; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* Float animation */
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+}
+
+/* Media Queries for small devices */
+@media (max-width: 400px) {
+  .card { width: 95vw; }
+  .card-back p { line-height: 1.3; }
+  .cartoon { font-size: 12vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating shapes container -->
+<div id="shapes"></div>
+
+<!-- Card -->
+<div class="card" id="card">
+  <div class="card-inner">
+    <!-- Front -->
+    <div class="card-front">
+      <h1>Happy Birthday Bestie 💕</h1>
+      <div class="cartoon">👧🏻👧🏽</div>
+      <p>Wishing you joy, love & laughter!</p>
+      <span class="open-msg">✨ Click to Open ✨</span>
+    </div>
+
+    <!-- Back -->
+    <div class="card-back">
+      <h2>Happy Birthday, my dearest bestie! 🎉💖</h2>
+      <p>
+        Even though miles separate us, my heart is always right there with you. Distance can never reduce the bond we share—it only reminds me how precious you are to me.<br><br>
+        I miss our endless laughs, late-night talks, and all the little moments we used to share. Someday soon, we’ll create new memories together again, even more beautiful than the old ones.<br><br>
+        Until then, know that you’re always in my prayers and thoughts. Wishing you a day as special as your soul and a year full of happiness, success, and love. 🤗✨
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Floating shapes in background
+function createShape(type){
+  const el = document.createElement('div');
+  el.className = 'floating '+type;
+  el.style.left = Math.random()*window.innerWidth + 'px';
+  const size = Math.random()*25 + 15;
+  el.style.width = size + 'px';
+  el.style.height = (type==='balloon'? size*1.3 : size) + 'px';
+  el.style.animationDuration = (6 + Math.random()*5) + 's';
+
+  if(type==='balloon'){
+    el.style.background = `radial-gradient(circle at 30% 30%, #ffe6f0, hsl(${Math.random()*30+330}, 70%, 75%))`;
+  }
+  if(type==='heart'){
+    el.style.background = `rgba(255, ${150+Math.random()*80}, ${180+Math.random()*70}, 0.8)`;
+  }
+  if(type==='cake' || type==='candle'){
+    el.style.background = type==='cake'? 'linear-gradient(135deg, #ffc0cb, #ffe6f0)' : '#ff99c8';
+  }
+  if(type==='circle'){
+    el.style.background = `radial-gradient(circle, #ffe6f0, #ffc0cb)`;
+    el.style.width = el.style.height = (Math.random()*20 + 10)+'px';
+  }
+  if(type==='star'){
+    el.style.width = el.style.height = '20px';
+  }
+
+  document.getElementById('shapes').appendChild(el);
+  setTimeout(()=>el.remove(),12000);
+}
+
+// Create shapes continuously
+setInterval(()=>createShape(['heart','balloon','cake','candle','circle','star'][Math.floor(Math.random()*6)]), 400);
+
+// Card flip
+const card = document.getElementById('card');
+card.addEventListener('click', ()=>{
+  card.classList.toggle('flipped');
+});
+</script>
+
+</body>
+</html>
